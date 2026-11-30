@@ -1,0 +1,36 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+    int request[100], n, head;
+    int total=0, i;
+
+    printf("Enter number of requests: ");
+    scanf("%d",&n);
+
+    printf("Enter request sequence: ");
+
+    for(i=0;i<n;i++)
+    {
+        scanf("%d",&request[i]);
+    }
+
+    printf("Enter initial head position: ");
+    scanf("%d",&head);
+
+    printf("Service order: ");
+
+    for(i=0;i<n;i++)
+    {
+        printf("%d ",request[i]);
+
+        total += abs(head-request[i]);
+
+        head=request[i];
+    }
+
+    printf("\nTotal head movement = %d\n",total);
+
+    return 0;
+}
